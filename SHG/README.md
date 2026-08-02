@@ -1,20 +1,22 @@
 # 3D lithium-niobate SHG finite-element scaffold
+The goal of this project is to recreate COMSOL performed simulations with Python
 
 This project is a starting implementation of the two-frequency, full-vector
 frequency-domain model
-
+$$
 \[
 \nabla\times\nabla\times\mathbf E_\omega
 -k_{0,\omega}^2\boldsymbol\varepsilon_r(\omega)\mathbf E_\omega
 =2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega},
 \]
-
+$$
+$$
 \[
 \nabla\times\nabla\times\mathbf E_{2\omega}
 -k_{0,2\omega}^2\boldsymbol\varepsilon_r(2\omega)\mathbf E_{2\omega}
 =k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega.
 \]
-
+$$
 It uses:
 
 - a Gmsh model of a square-section lithium-niobate prism, an air box and a 3D
@@ -31,33 +33,35 @@ The code targets the DOLFINx 0.11 API and requires PETSc complex mode.
 ## What is implemented
 
 1. The fundamental scattered field is solved from
-
+$$
    \[
    L_\omega\mathbf E_{\omega,s}
    =k_{0,\omega}^2(\boldsymbol\varepsilon_r-\mathbf I)\mathbf E_{\rm inc}
    \]
-
+$$
    in the crystal, with the scattered field absorbed by a PML.
 
 2. The total pump in the physical domains is
-
+$$
    \[
    \mathbf E_\omega=\mathbf E_{\rm inc}+\mathbf E_{\omega,s}.
    \]
-
+$$
 3. The generated harmonic is solved from
-
+$$
    \[
    L_{2\omega}\mathbf E_{2\omega}
    =k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega.
    \]
-
+$$
 4. In `picard` mode, the fundamental equation additionally receives
-
+$$
    \[
    2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega}.
    \]
 
+$$
+which models pump depletion in conversion from fundamental to 2nd harmonic. 
 ## Important limitations
 
 This is scaffolding rather than a validated replacement for the COMSOL model.
