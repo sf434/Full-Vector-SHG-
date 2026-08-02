@@ -69,7 +69,6 @@ $$
    \[
    2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega}.
    \]
-
 $$
 
 which models pump depletion in conversion from fundamental to 2nd harmonic. 
