@@ -1,5 +1,5 @@
-# 3D lithium-niobate SHG finite-element scaffold
-The goal of this project is to recreate COMSOL performed simulations with Python
+# 3D lithium-niobate SHG finite-element 
+The goal of this project is to recreate COMSOL performed simulations with Python. It is a work in progress
 
 This project is a starting implementation of the two-frequency, full-vector
 frequency-domain model
@@ -75,7 +75,7 @@ $$
 which models pump depletion in conversion from fundamental to 2nd harmonic. 
 ## Important limitations
 
-This is scaffolding rather than a validated replacement for the COMSOL model.
+This is a work in progress rather than a validated replacement for the COMSOL model.
 Before comparing results, you must replace the illustrative refractive indices
 and nonlinear coefficients with the exact COMSOL values and conventions.
 
