@@ -1,0 +1,67 @@
+# All quantities are SI unless explicitly labelled otherwise.
+#
+# IMPORTANT: The material values below are illustrative placeholders. Replace
+# them with the exact Sellmeier-evaluated indices and d-matrix entries used in
+# your COMSOL model, including its crystallographic sign convention.
+
+geometry:
+  crystal_width: 2.0e-6
+  crystal_length: 4.0e-6
+  air_width: 4.0e-6
+  air_before: 1.0e-6
+  air_after: 1.0e-6
+  pml_thickness: 1.0e-6
+
+  # Intentionally coarse demonstration mesh. A converged optical calculation
+  # normally needs substantially finer values, controlled by the shortest
+  # in-material wavelength at 2 omega.
+  mesh_crystal: 1.5e-7
+  mesh_air: 2.5e-7
+  mesh_pml: 2.5e-7
+
+optics:
+  fundamental_wavelength: 1.064e-6
+  incident_amplitude: 1.0e6
+  propagation_direction: [0.0, 0.0, 1.0]
+  polarization: [1.0, 0.0, 0.0]
+  phase_origin: [0.0, 0.0, 0.0]
+
+material:
+  n_o_fundamental: 2.23
+  n_e_fundamental: 2.15
+  n_o_second_harmonic: 2.32
+  n_e_second_harmonic: 2.23
+  kappa_o_fundamental: 0.0
+  kappa_e_fundamental: 0.0
+  kappa_o_second_harmonic: 0.0
+  kappa_e_second_harmonic: 0.0
+
+  # Columns are the crystal X,Y,Z unit vectors expressed in laboratory x,y,z.
+  # Identity means X||x, Y||y, Z||z.
+  rotation_crystal_to_lab:
+    - [1.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0]
+    - [0.0, 0.0, 1.0]
+
+  # Contracted columns: xx, yy, zz, yz, xz, xy. Units: pm/V.
+  # This example follows one common 3m layout, but signs and values MUST be
+  # replaced by the convention used in the COMSOL model.
+  d_contracted_pm_per_v:
+    - [0.0, 0.0, 0.0, 0.0, 4.5, -2.1]
+    - [-2.1, 2.1, 0.0, 4.5, 0.0, 0.0]
+    - [4.5, 4.5, 25.0, 0.0, 0.0, 0.0]
+
+solver:
+  element_degree: 1
+  mode: undepleted       # undepleted or picard
+  factor_solver: auto    # auto, mumps, superlu_dist or petsc
+  pml_alpha: 8.0
+  pml_order: 2
+
+  picard_max_iterations: 20
+  picard_relative_tolerance: 1.0e-6
+  picard_relaxation: 0.25
+
+output:
+  directory: results
+  write_fields: true
