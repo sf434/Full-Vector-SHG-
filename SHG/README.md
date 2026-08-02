@@ -8,16 +8,16 @@ $$
 \[
 \nabla\times\nabla\times\mathbf E_\omega
 -k_{0,\omega}^2\boldsymbol\varepsilon_r(\omega)\mathbf E_\omega
-=2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega},
-\]
+=2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega}
+\],
 $$
 
 $$
 \[
 \nabla\times\nabla\times\mathbf E_{2\omega}
 -k_{0,2\omega}^2\boldsymbol\varepsilon_r(2\omega)\mathbf E_{2\omega}
-=k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega.
-\]
+=k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega
+\].
 $$
 
 It uses:
@@ -50,8 +50,8 @@ $$
 
 $$
    \[
-   \mathbf E_\omega=\mathbf E_{\rm inc}+\mathbf E_{\omega,s}.
-   \]
+   \mathbf E_\omega=\mathbf E_{\rm inc}+\mathbf E_{\omega,s}
+   \].
 $$
 
 4. The generated harmonic is solved from
@@ -59,16 +59,16 @@ $$
 $$
    \[
    L_{2\omega}\mathbf E_{2\omega}
-   =k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega.
-   \]
+   =k_{0,2\omega}^2\mathbf d:\mathbf E_\omega\mathbf E_\omega
+   \].
 $$
 
 5. In `picard` mode, the fundamental equation additionally receives
 
 $$
    \[
-   2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega}.
-   \]
+   2k_{0,\omega}^2\mathbf d:\mathbf E_\omega^*\mathbf E_{2\omega}
+   \].
 $$
 
 which models pump depletion in conversion from fundamental to 2nd harmonic. 
