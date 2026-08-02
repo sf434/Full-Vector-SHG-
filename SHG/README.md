@@ -1,5 +1,5 @@
 # 3D lithium-niobate SHG finite-element 
-The goal of this project is to recreate COMSOL performed simulations with Python. It is a work in progress
+The goal of this project is to recreate COMSOL performed simulations with Python, working from a 3D model up to a final SPDC model in a WGM. It is a work in progress
 
 This project is a starting implementation of the two-frequency, full-vector
 frequency-domain model
